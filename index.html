@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>洗禮教義比較白板</title>
+<meta name="claude:search" content="上課投影用的互動比較表，比較正教、天主教、信義宗、長老會、浸信會與本會的洗禮主張。老師逐欄或逐格揭開答案，可標示與本會相同或不同之處，點左欄問題可顯示相關經文。大字、可調字級，適合教室投影的教學白板。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1b24);--ink:light-dark(#0f1d26,#eef4f7);--sea:light-dark(#0b4f6c,#5fb3d6);--soft:light-dark(#e8f1f5,#16303d);--line:light-dark(#b9ccd6,#2f4d5c);--same:light-dark(#d6f0e6,#18463a);--sameInk:light-dark(#0d5c44,#8fe3c4);--diff:light-dark(#fde2cf,#4d2c14);--diffInk:light-dark(#9a3d00,#ffb98a);--fs:24px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.4 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+button{font:inherit;font-size:.75em;min-height:44px;padding:.3em .8em;border-radius:10px;border:2px solid var(--sea);background:var(--bg);color:var(--sea);cursor:pointer;font-weight:700}
+button[aria-pressed=true]{background:var(--sea);color:var(--bg)}
+button:focus-visible,th:focus-visible,td:focus-visible{outline:3px solid #e4a000;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sea);color:var(--bg);padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:1.5em;line-height:1.05;font-weight:900}
+header .tools{display:flex;flex-wrap:wrap;gap:8px}
+header button{border-color:var(--bg);background:transparent;color:var(--bg)}
+header button[aria-pressed=true]{background:var(--bg);color:var(--sea)}
+.cols{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px 0}
+</style>
+<header>
+  <h1>洗禮：拿同一把尺來量</h1>
+  <div class="tools">
+    <button id="mark" aria-pressed="false">標示同／異</button>
+    <button id="all">全部揭開</button>
+    <button id="reset">重設</button>
+    <button id="smaller" aria-label="字縮小">字 −</button>
+    <button id="bigger" aria-label="字放大">字 ＋</button>
+  </div>
+</header>
+<div class="cols" id="cols"></div>
+
+<style>
+main{padding:12px 20px 20px}
+.wrap{overflow-x:auto}
+table{border-collapse:separate;border-spacing:6px;width:100%;table-layout:fixed}
+th,td{border-radius:10px;padding:.45em .55em;vertical-align:middle;text-align:center}
+thead th{background:var(--sea);color:var(--bg);font-weight:900}
+thead th.us{background:#c2410c;color:#fff}
+tbody th{background:var(--soft);text-align:start;cursor:pointer;width:7.2em;font-weight:700}
+tbody th small{display:block;font-size:.6em;font-weight:400;color:var(--sea)}
+td{background:var(--soft);cursor:pointer;font-weight:700;transition:background .2s}
+td.hid{color:transparent;background:repeating-linear-gradient(45deg,var(--soft),var(--soft) 10px,var(--bg) 10px,var(--bg) 20px)}
+td.us{border:3px solid #c2410c}
+.marked td.s1:not(.hid){background:var(--same);color:var(--sameInk)}
+.marked td.s0:not(.hid){background:var(--diff);color:var(--diffInk)}
+.marked td.s2:not(.hid){background:linear-gradient(135deg,var(--same) 50%,var(--diff) 50%)}
+.legend{display:none;gap:16px;margin-top:8px;font-size:.7em}
+.marked+.legend,.marked .legend{display:flex}
+.legend span::before{content:"";display:inline-block;width:1em;height:1em;border-radius:4px;margin-inline-end:.3em;vertical-align:-.1em}
+.legend .a::before{background:var(--same)}.legend .b::before{background:var(--diff)}.legend .c::before{background:linear-gradient(135deg,var(--same) 50%,var(--diff) 50%)}
+.verse{margin-top:14px;border-inline-start:8px solid var(--sea);background:var(--soft);padding:.6em .9em;border-radius:0 12px 12px 0;min-height:2.6em}
+.verse p{margin:0}
+.verse cite{display:block;font-style:normal;font-size:.7em;color:var(--sea);margin-top:.3em}
+.hint{font-size:.6em;opacity:.7;margin-top:10px}
+</style>
+<main>
+  <div class="wrap" id="wrap">
+    <table id="board"><thead></thead><tbody></tbody></table>
+    <div class="legend"><span class="a">與本會相同</span><span class="b">與本會不同</span><span class="c">部分相同</span></div>
+  </div>
+  <div class="verse" id="verse"><p>點左欄的問題，顯示這一列的經文。</p></div>
+  <p class="hint">點上方教會名稱揭開一整欄，點格子揭開單格；鍵盤 → 揭開下一欄、← 收回上一欄。</p>
+</main>
+
+<script>
+{
+const churches=["希臘正教","天主教","信義宗","長老會","浸信會","本會"];
+// s: 1 同, 0 異, 2 部分, null 不標
+const rows=[
+ {q:"有沒有功效？",sub:"第一列・主軸",c:[["有",1],["有",1],["有",1],["記號與印證",0],["信後的見證",0],["有：赦罪、重生",null]],
+  v:"你們各人要悔改，奉耶穌基督的名受洗，叫你們的罪得赦，就必領受所賜的聖靈。",r:"徒二 38"},
+ {q:"受洗就受聖靈？",sub:"第二列",c:[["緊接聖膏禮",0],["是",0],["是",0],["—",null],["信主時就受",0],["否，另外領受",null]],
+  v:"因為聖靈還沒有降在他們一個人身上，他們只奉主耶穌的名受了洗。於是使徒按手在他們頭上，他們就受了聖靈。",r:"徒八 16–17"},
+ {q:"怎麼洗？",sub:"第三列",c:[["浸，三次",2],["浸或澆，三次",0],["浸或灑",0],["點、灑、浸",0],["浸池全身浸",2],["活水、低頭、全身、奉耶穌名",null]],
+  v:"所以，我們藉著洗禮歸入死，和他一同埋葬，原是叫我們一舉一動有新生的樣式。",r:"羅六 4"},
+ {q:"嬰孩可以嗎？",sub:"第四列",c:[["可以",1],["可以",1],["可以",1],["可以",1],["不可以",0],["可以",null]],
+  v:"因為這應許是給你們和你們的兒女，並一切在遠方的人，就是主我們神所召來的。",r:"徒二 39"},
+ {q:"轉入要重洗嗎？",sub:"實際會被問",c:[["一生一次",null],["不重洗",null],["不重洗",null],["不重洗",null],["看堂會",null],["要重新受洗",null]],
+  v:"多數教會互相承認洗禮；本會依第二課的五項條件要求重新受洗。天主教也依太廿八 19，判定只奉主耶穌之名的洗禮無效。",r:"分歧點是同一節經文"}
+];
+const S={cols:[],cells:[],mark:false,fs:24};
+try{const f=+localStorage.getItem("bb-fs");if(f)S.fs=f}catch(e){}
+const $=id=>document.getElementById(id);
+const key=(r,c)=>r+"-"+c;
+function shown(r,c){return c===5||S.cols.includes(c)||S.cells.includes(key(r,c))}
+function render(){
+ document.documentElement.style.setProperty("--fs",S.fs+"px");
+ $("cols").innerHTML=churches.slice(0,5).map((n,i)=>`<button data-col="${i}" aria-pressed="${S.cols.includes(i)}">${n}</button>`).join("");
+ $("board").tHead.innerHTML="<tr><th></th>"+churches.map((n,i)=>`<th class="${i===5?"us":""}">${n}</th>`).join("")+"</tr>";
+ $("board").tBodies[0].innerHTML=rows.map((r,ri)=>`<tr><th tabindex="0" data-row="${ri}">${r.q}<small>${r.sub}</small></th>`+
+  r.c.map(([t,s],ci)=>`<td tabindex="0" data-cell="${ri}-${ci}" class="${shown(ri,ci)?"":"hid"} ${ci===5?"us":""} ${s===null?"":"s"+s}">${t}</td>`).join("")+"</tr>").join("");
+ $("wrap").classList.toggle("marked",S.mark);
+ $("mark").setAttribute("aria-pressed",S.mark);
+ window.claude?.hot?.snapshot?.(()=>S);
+}
+function verse(i){const r=rows[i];$("verse").innerHTML=`<p>${r.v}</p><cite>${r.r}</cite>`}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-col]");if(b){const c=+b.dataset.col;S.cols=S.cols.includes(c)?S.cols.filter(x=>x!==c):[...S.cols,c];render();return}
+ const td=e.target.closest("[data-cell]");if(td){const k=td.dataset.cell;S.cells=S.cells.includes(k)?S.cells.filter(x=>x!==k):[...S.cells,k];render();return}
+ const th=e.target.closest("[data-row]");if(th)verse(+th.dataset.row);
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&e.target.matches("[data-cell],[data-row]")){e.target.click();return}
+ if(e.key==="ArrowRight"){const n=[0,1,2,3,4].find(i=>!S.cols.includes(i));if(n!==undefined){S.cols.push(n);render()}}
+ if(e.key==="ArrowLeft"&&S.cols.length){S.cols.pop();render()}
+});
+$("mark").onclick=()=>{S.mark=!S.mark;render()};
+$("all").onclick=()=>{S.cols=[0,1,2,3,4];render()};
+$("reset").onclick=()=>{S.cols=[];S.cells=[];S.mark=false;$("verse").innerHTML="<p>點左欄的問題，顯示這一列的經文。</p>";render()};
+const size=d=>{S.fs=Math.max(16,Math.min(40,S.fs+d));try{localStorage.setItem("bb-fs",S.fs)}catch(e){}render()};
+$("smaller").onclick=()=>size(-2);$("bigger").onclick=()=>size(2);
+const start=d=>{if(d&&d.cols){Object.assign(S,d)}render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
